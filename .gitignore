@@ -1,0 +1,21 @@
+# Local bookmark data
+*.json
+!extension/manifest.json
+Bookmarks
+Bookmarks.*
+Backups/
+共享书签/
+启用前备份/
+*.html
+!extension/panel.html
+
+# Local builds and keys
+*.zip
+*.crx
+*.pem
+*.key
+.env*
+_metadata/
+node_modules/
+.DS_Store
+Thumbs.db

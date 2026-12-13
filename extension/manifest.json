@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "本地书签同步",
+  "version": "1.0.3",
+  "minimum_chrome_version": "134",
+  "description": "在本机的 Chrome 和 Ego 之间双向同步书签栏，保留浏览器自带的账号同步。",
+  "permissions": [
+    "bookmarks",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "worker.mjs",
+    "type": "module"
+  },
+  "options_page": "panel.html",
+  "action": {
+    "default_title": "本地书签同步 · 打开同步状态"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; frame-src 'none'; img-src 'self'"
+  }
+}

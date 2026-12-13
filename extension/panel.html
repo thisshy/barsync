@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>本地书签同步</title>
+    <link rel="icon" href="icon32.png" />
+    <link rel="stylesheet" href="panel.css" />
+    <script type="module" src="panel.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icon48.png" width="38" height="38" alt="" />
+        <h1>本地书签同步</h1>
+        <small>Chrome &nbsp;/&nbsp; Ego</small>
+      </header>
+      <section class="shell">
+        <div class="top">
+          <span id="side">书签栏</span><span id="pill" role="status">正在检查</span>
+        </div>
+        <h2 id="heading">正在读取书签栏…</h2>
+        <p id="desc"></p>
+        <div class="stats">
+          <div><span>书签</span><strong id="links">—</strong></div>
+          <div><span>文件夹</span><strong id="dirs">—</strong></div>
+          <div><span id="timeLabel">最近检查</span><strong id="check">—</strong></div>
+        </div>
+        <div id="setup" hidden>
+          <fieldset>
+            <legend>当前浏览器</legend>
+            <label><input type="radio" name="role" value="chrome" />Chrome</label>
+            <label><input type="radio" name="role" value="ego" />Ego</label>
+          </fieldset>
+          <p>
+            先在 Chrome 选择空文件夹，然后在 Ego
+            选择同一个文件夹。首次合并保留双方独有的书签，顺序以 Chrome 为准。
+          </p>
+        </div>
+        <div id="alert" role="alert" hidden></div>
+        <div class="actions">
+          <button id="pick" hidden>选择同步文件夹</button>
+          <button id="grant" hidden>重新授权文件夹</button>
+          <button id="sync" hidden>立即同步</button>
+          <button id="pause" class="light" hidden>暂停同步</button>
+          <button id="approve" class="warn" hidden>确认同步删除</button>
+        </div>
+        <div id="info" hidden>
+          <div><span>本地文件夹</span><b id="folder"></b></div>
+          <div><span>定时检查</span><b id="interval">—</b></div>
+          <div><span>最近变更</span><b id="changed"></b></div>
+        </div>
+      </section>
+      <footer>
+        <span>仅同步书签栏及其子文件夹。浏览器关闭时，变更会在下次打开后接收。</span>
+        <details>
+          <summary>查看备份与同步规则</summary>
+          <p>
+            首次同步和每次变更前的副本保存在同步文件夹的 Backups
+            目录。初始副本长期保留，之后每端保留最近 15
+            份。两端都暂停后，可用安装包中的恢复工具生成浏览器能导入的 HTML 文件。
+          </p>
+          <p>
+            同一字段同时修改时保留 Chrome
+            的修改。大批量删除需要在这里确认。若一端更改了书签而另一端同时删除了它，则优先保留修改。
+          </p>
+          <p>
+            本扩展只在所选文件夹中交换数据。Chrome
+            自带的账号同步保持原样。其他书签、移动设备书签、标签页分组和密码不在此扩展的同步范围内。
+          </p>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>
